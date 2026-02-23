@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures Visualizer</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1"><i class="fas fa-project-diagram"></i> DS Visualizer</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+        <div class="row">
+            <!-- Sidebar / Controls -->
+            <div class="col-md-3 col-lg-2 bg-light p-3 rounded shadow-sm mb-3">
+                <h5 class="border-bottom pb-2 mb-3">Select Structure</h5>
+                <div class="d-flex flex-column gap-2 mb-4">
+                    <button class="btn btn-outline-primary active" onclick="setDS('array')">Array</button>
+                    <button class="btn btn-outline-primary" onclick="setDS('stack')">Stack</button>
+                    <button class="btn btn-outline-primary" onclick="setDS('queue')">Queue</button>
+                    <button class="btn btn-outline-primary" onclick="setDS('ll')">Linked List</button>
+                    <button class="btn btn-outline-primary" onclick="setDS('bst')">Binary Search Tree</button>
+                </div>
+
+                <h5 class="border-bottom pb-2 mb-3">Controls</h5>
+                <div class="mb-3">
+                    <label class="form-label">Value</label>
+                    <input type="number" id="inputValue" class="form-control" placeholder="Enter value">
+                </div>
+                
+                <!-- Dynamic Input for Index (Array) -->
+                <div class="mb-3" id="indexInputContainer" style="display:none;">
+                    <label class="form-label">Index</label>
+                    <input type="number" id="inputIndex" class="form-control" placeholder="Enter index">
+                </div>
+
+                <div class="d-grid gap-2 mb-4">
+                    <button class="btn btn-success" id="btnInsert" onclick="handleInsert()">Insert</button>
+                    <button class="btn btn-danger" id="btnDelete" onclick="handleDelete()">Delete</button>
+                    <button class="btn btn-warning" id="btnSearch" onclick="handleSearch()">Search</button>
+                    <button class="btn btn-secondary" onclick="resetDS()">Reset</button>
+                </div>
+
+                <h5 class="border-bottom pb-2 mb-3">Settings</h5>
+                <div class="mb-3">
+                    <label class="form-label">Speed: <span id="speedValue">500</span>ms</label>
+                    <input type="range" class="form-range" min="100" max="2000" step="100" value="500" id="speedRange" oninput="updateSpeed()">
+                </div>
+            </div>
+
+            <!-- Main Visualization Area -->
+            <div class="col-md-9 col-lg-10">
+                <!-- Info Panel -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title" id="dsTitle">Array Operations</h5>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p class="card-text text-muted" id="explanation">Select an operation to begin.</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <span class="badge bg-info text-dark" id="complexity">Time Complexity: O(1)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canvas / Container for visual elements -->
+                <div id="visualizer-container" class="d-flex flex-wrap align-items-center justify-content-center gap-3 p-5 bg-white rounded border border-2 min-vh-50">
+                    <!-- Nodes will be injected here via JS -->
+                    <p class="text-muted" id="placeholder-text">Visualization Area</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --success-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f1c40f;
+    --node-size: 60px;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+#visualizer-container {
+    min-height: 400px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    position: relative;
+    overflow-x: auto;
+}
+
+/* --- Generic Node Styling --- */
+.node {
+    width: var(--node-size);
+    height: var(--node-size);
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%; /* Circle by default */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    z-index: 1;
+}
+
+/* Specific Styles per Data Structure */
+
+/* Array & Stack & Queue: Rectangles */
+.array-node, .stack-node, .queue-node {
+    border-radius: 8px; /* Square-ish */
+    width: 60px;
+    height: 60px;
+}
+
+/* Linked List */
+.ll-node {
+    border-radius: 8px;
+    width: 60px;
+    height: 60px;
+}
+.ll-node::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    background: #333;
+}
+.ll-node:last-child::after {
+    display: none;
+}
+
+/* Stack Container */
+.stack-container {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 5px;
+    align-items: center;
+    border-bottom: 4px solid var(--secondary-color);
+    padding-bottom: 10px;
+    min-width: 100px;
+}
+
+/* Queue Container */
+.queue-container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    border-left: 4px solid var(--secondary-color);
+    border-right: 4px solid var(--secondary-color);
+    padding: 0 20px;
+    min-height: 80px;
+    align-items: center;
+}
+
+/* BST Styling */
+.bst-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px; 
+    padding-top: 20px;
+}
+
+.tree-node-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.bst-node {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    z-index: 2;
+}
+
+/* Connecting lines for BST */
+.tree-children {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    position: relative;
+}
+
+/* Animation States */
+.highlight-search {
+    background-color: var(--warning-color) !important;
+    color: #333;
+    transform: scale(1.2);
+}
+
+.highlight-found {
+    background-color: var(--success-color) !important;
+    box-shadow: 0 0 15px var(--success-color);
+}
+
+.highlight-delete {
+    background-color: var(--danger-color) !important;
+    transform: scale(0);
+}
+
+/* Index Labels (Array) */
+.index-label {
+    position: absolute;
+    bottom: -25px;
+    font-size: 0.8rem;
+    color: #666;
+}
